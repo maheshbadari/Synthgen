@@ -1,0 +1,36 @@
+id: keyphrase_extraction
+name: Keyphrase Extraction
+description: Inverted generation - keyphrases are sampled first, text is written around them.
+output_type: keyphrase
+output_schema:
+  labels: [KEYPHRASE]
+task_axes:
+  domain_vocab:
+    label: Domain vocabulary focus
+    type: multi_select
+    values:
+      tech: "technology, apps, devices"
+      finance: "banking, payments, investments"
+      health: "health, fitness, appointments"
+      travel: "destinations, bookings, itineraries"
+      food: "restaurants, recipes, orders"
+  phrases_per_text:
+    label: Keyphrases per text
+    type: single_select
+    values:
+      low: "1-2 keyphrases"
+      medium: "3-4 keyphrases"
+      high: "5-6 keyphrases"
+  phrase_shape:
+    label: Phrase shape
+    type: multi_select
+    values:
+      unigram: "single-word phrases"
+      bigram_trigram: "2-3 word phrases"
+      named: "named entities as keyphrases"
+generation_mode: inverted   # sample keyphrases first, then write text containing them
+validators: [span_offsets, phrases_present_verbatim]
+critic_focus: >
+  (a) are the listed phrases genuinely the most central phrases of the text,
+  (b) would a human extractor add or remove any, (c) phrases appear verbatim.
+samples_per_cell: 6

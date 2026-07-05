@@ -1,0 +1,78 @@
+id: address_extraction
+name: Address Extraction (NER)
+description: Sequence labeling of postal/conversational addresses into structured
+  fields.
+output_type: ner
+output_schema:
+  labels:
+  - HOUSE_NO
+  - BUILDING
+  - STREET
+  - LANDMARK
+  - LOCALITY
+  - CITY
+  - REGION_STATE
+  - POSTAL_CODE
+  - FLOOR
+task_axes:
+  locale_format:
+    label: Address format convention
+    type: multi_select
+    locale_scoped: true
+    values: {}
+  mandatory_fields:
+    label: Mandatory fields (must appear in every sample)
+    type: multi_select
+    values:
+      LOCALITY: a locality/area name
+      CITY: a city name
+      POSTAL_CODE: a postal code valid for the locale (PIN/ZIP/kode pos)
+      STREET: a street/road name
+      HOUSE_NO: a house/door number
+  optional_fields:
+    label: Optional universal fields (locale-specific units like KORPUS/KECAMATAN/MANDAL
+      come from the locale profile)
+    type: multi_select
+    values:
+      LANDMARK: a landmark reference (opp/near/behind X)
+      BUILDING: an apartment/building name
+      FLOOR: a floor/flat/unit qualifier
+      REGION_STATE: a state/province/region name
+  address_style:
+    label: Address style
+    type: multi_select
+    values:
+      postal_formal: a formally written postal address
+      conversational: an address given conversationally in a message ('my place is...')
+      landmark_relative: directions anchored on landmarks rather than street names
+      incomplete: a partial address, some fields deliberately missing
+  region_focus:
+    label: Region focus
+    type: text
+    hint: e.g. Bengaluru, coastal Andhra, Jakarta - grounds place names in a real
+      region
+gazetteer_note: 'Encourage real locality/postal-code pairings for the chosen region;
+  the critic checks geographic coherence (locality belongs to city, code plausible
+  for city) and that the format convention of the cell is actually followed.
+
+  '
+validators:
+- span_offsets
+- labels_in_schema
+- postal_code_format
+critic_focus: '(a) all mandatory fields present and correctly spanned, (b) no missed
+  address tokens, (c) geographic coherence of LOCALITY/CITY/POSTAL_CODE, (d) the address
+  skeleton genuinely follows the cell''s locale_format convention - fail cell_conformance
+  if an india_rural cell produces an urban flat-style address, (e) style matches the
+  requested address_style.
+
+  '
+samples_per_cell: 6
+entity_provider:
+  kind: composite_address
+  per_cell: 4
+derive_full_span:
+  label: ADDRESS
+  max_gap: 18
+  note: full contiguous address span derived deterministically from field spans; stored
+    in full_spans, trains the span detector stage

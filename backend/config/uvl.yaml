@@ -1,0 +1,56 @@
+axes:
+  source_channel:
+    label: Source channel
+    type: multi_select
+    values:
+      sms: an SMS on a phone (160-char pressure, sender IDs like VM-HDFCBK)
+      social_post: a public social media post (hashtags, mentions, informal)
+      blog: a paragraph from a personal blog post
+      news_article: a sentence or two from a news article (reported speech, formal)
+      email: an email body (greeting/sign-off possible, mid-formal)
+      review: a product/place review (opinionated, first person)
+      voice_transcript: an ASR transcript of speech (no punctuation, fillers like
+        'umm', mis-recognitions)
+      messenger_chat: a chat message on the locale's dominant messenger (WhatsApp/WeChat/LINE/KakaoTalk/Telegram/Zalo
+        as appropriate)
+  register:
+    label: Register / style
+    type: multi_select
+    values:
+      formal: formal, using the locale's formality system correctly (keigo, speech
+        levels, Sie/vous/aap/usted where applicable)
+      informal: informal but clean
+      colloquial: colloquial with locale-native slang and informal pronouns/particles
+      professional: professional/business tone
+  dialect_locale:
+    label: Language / locale
+    type: multi_select
+    registry: locales
+    values: {}
+  noise_profile:
+    label: Noise profile
+    type: multi_select
+    values:
+      clean: clean text, no errors
+      typos: realistic typos and autocorrect errors
+      abbreviations: heavy abbreviation (pls, tmrw, b4, addr)
+      missing_spaces: occasional missing/extra spaces and joined words
+      all_caps: 'shouty emphasis: ALL CAPS if the script has case; otherwise the script''s
+        equivalent (repeated chars, exclamation, spacing)'
+  structure:
+    label: Structure
+    type: multi_select
+    values:
+      fragment: a fragment, not a full sentence
+      single_sentence: exactly one sentence
+      multi_sentence: 2-4 sentences
+      list_like: list-like or line-broken layout
+      forwarded: a forwarded/quoted message with header cruft
+  persona:
+    label: Sender persona
+    type: multi_select
+    values:
+      brand_official: a bank/brand/government sender
+      friend: a friend or family member
+      stranger: an unknown individual
+      marketer: a marketer/promotional sender

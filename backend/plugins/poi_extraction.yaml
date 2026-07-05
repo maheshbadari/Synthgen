@@ -1,0 +1,66 @@
+id: poi_extraction
+name: POI Extraction (NER)
+description: 'Atomic place-name mentions (POIs). Unlike addresses, a POI is one span
+  naming a place - "Nehru Zoological Park" - with no field decomposition.
+
+  '
+output_type: ner
+output_schema:
+  labels:
+  - POI
+  extra_fields:
+    place_type: coarse type of the POI (park, mall, station, restaurant, worship_place,
+      hospital, school, monument, hotel, stadium, market)
+task_axes:
+  place_types:
+    label: Place types to cover
+    type: multi_select
+    values:
+      transit: stations, airports, bus stands, metro stops
+      food_drink: restaurants, cafes, street-food spots
+      shopping: malls, markets, bazaars, stores
+      leisure: parks, zoos, cinemas, stadiums, beaches
+      worship: temples, mosques, churches, gurudwaras, shrines
+      civic: hospitals, schools, offices, banks, courts
+      lodging: hotels, resorts, hostels
+      landmark: monuments, towers, famous buildings
+  name_style:
+    label: Name style
+    type: multi_select
+    values:
+      official: full official name (Nehru Zoological Park)
+      colloquial: the name locals actually use (zoo park, MG Road)
+      abbreviated: abbreviations/acronyms (KIA for the airport, CP for Connaught Place)
+      transliterated: native name transliterated with spelling variation
+      chain_branch: chain + branch qualifier (Starbucks Koramangala, McD near station)
+  ambiguity:
+    label: Boundary cases vs other entities
+    type: multi_select
+    values:
+      poi_only: clean single-POI mention
+      poi_plus_address_fragment: POI followed by address parts - 'Phoenix Mall, Whitefield
+        Main Road' - ONLY the POI span is labeled POI
+      poi_vs_org: name that could be an organization ('meet me at Infosys' - the campus,
+        a place)
+      poi_vs_person: place named after a person ('near Gandhi statue', 'at Nehru park')
+      multiple_pois: two or more POIs in one message ('from Majestic to Lalbagh')
+      zero_poi_negative: no POI at all, but tempting lookalikes present
+  region_focus:
+    label: Region focus
+    type: text
+    hint: grounds POI names in a real region - e.g. Bengaluru, Jakarta, Moscow
+validators:
+- span_offsets
+- labels_in_schema
+critic_focus: '(a) is each POI span atomic - reject if address components leaked into
+  the POI span or vice versa, (b) for poi_plus_address_fragment cells verify the boundary
+  is exactly at the POI name, (c) do the POIs plausibly exist in the region_focus
+  (colloquial names must be ones locals genuinely use), (d) place_type correct, (e)
+  zero_poi_negative cells must contain no POI annotation.
+
+  '
+samples_per_cell: 6
+entity_provider:
+  kind: llm_inventory
+  inventory_kind: poi
+  per_cell: 4

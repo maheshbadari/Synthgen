@@ -1,0 +1,36 @@
+id: message_classification
+name: Message Classification
+description: Single-label classification of mobile messages into semantic categories.
+output_type: classification
+output_schema:
+  labels: [transactional, otp, promotional, reminder, personal, delivery, travel, spam]
+task_axes:
+  target_classes:
+    label: Classes to generate for
+    type: multi_select
+    values:
+      transactional: "bank/payment transaction notifications"
+      otp: "one-time passwords and verification codes"
+      promotional: "offers, sales, marketing"
+      reminder: "bill/appointment reminders"
+      personal: "person-to-person messages"
+      delivery: "shipping and delivery updates"
+      travel: "tickets, PNR, check-in, gate changes"
+      spam: "scams, phishing, lottery fraud"
+  difficulty:
+    label: Difficulty mix
+    type: multi_select
+    values:
+      prototypical: "clear, canonical members of the class"
+      boundary: "boundary cases near a confusable class"
+      hard_negative: "looks superficially like the confusable class but is not (state true class)"
+  confusable_pairs:
+    label: Confusable pairs to stress (free text)
+    type: text
+    hint: "e.g. promotional vs spam, reminder vs transactional"
+validators: [label_in_schema, nonempty_text]
+critic_focus: >
+  (a) is the assigned label the single best label, (b) for boundary/hard_negative
+  samples, could a reasonable annotator pick the confusable class instead - if
+  trivially separable, fail cell_conformance, (c) realism of sender voice.
+samples_per_cell: 8

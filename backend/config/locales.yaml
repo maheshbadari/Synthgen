@@ -1,0 +1,99 @@
+# Canonical locale registry - single source of truth for language/locale
+# dropdowns. dialect_locale axis values are generated from this file.
+# "add your own" in the UI remains the escape hatch for anything absent.
+languages:
+  en:
+    name: English
+    locales:
+      en_US: "US English (MM/DD dates, $, ZIP, letter/imperial units)"
+      en_GB: "British English (DD/MM, £, alphanumeric postcodes SW1A 1AA, -ise spellings)"
+      en_IN: "Indian English (lakh/crore, Rs./₹, DD-MM, PIN codes, local idiom)"
+      en_AU: "Australian English (DD/MM, $, 4-digit postcodes, AU slang)"
+      en_CA: "Canadian English (mixed US/UK spelling, postal codes A1A 1A1)"
+  es:
+    name: Spanish
+    locales:
+      es_ES: "European Spanish (vosotros, €, DD/MM, 5-digit CP)"
+      es_MX: "Mexican Spanish (ustedes, $, MX conventions, CP 5 digits)"
+  pt:
+    name: Portuguese
+    locales:
+      pt_PT: "European Portuguese (tu forms, XXXX-XXX postal codes)"
+      pt_BR: "Brazilian Portuguese (você, CEP XXXXX-XXX, BR vocabulary - largest PT market)"
+  de:
+    name: German
+    locales:
+      de_DE: "Germany (Sie/du distinction, 5-digit PLZ, ß in use)"
+      de_AT: "Austria (Austrian vocabulary, 4-digit PLZ)"
+      de_CH: "Switzerland (no ß - ss instead, 4-digit PLZ, CHF)"
+  fr:
+    name: French
+    locales:
+      fr_FR: "France (vous/tu, 5-digit code postal, 24h times)"
+      fr_CA: "Canadian French (Québec vocabulary, postal codes A1A 1A1, $ CAD)"
+  it:
+    name: Italian
+    locales:
+      it_IT: "Italian (Lei/tu, 5-digit CAP)"
+  pl:
+    name: Polish
+    locales:
+      pl_PL: "Polish (Pan/Pani formality, XX-XXX postal codes, heavy inflection)"
+  th:
+    name: Thai
+    locales:
+      th_TH: "Thai (no spaces between words, no case, polite particles ครับ/ค่ะ, 5-digit codes)"
+  vi:
+    name: Vietnamese
+    locales:
+      vi_VN: "Vietnamese (diacritics essential AND often dropped in chat, kinship pronouns, 5-digit codes)"
+  hi:
+    name: Hindi
+    locales:
+      hi_IN: "Hindi in Devanagari (आप/तुम/तू formality levels, Indian conventions)"
+      hi_Latn: "Hinglish - Hindi-English code-mixed in Latin script (chat/SMS dominant form)"
+  ru:
+    name: Russian
+    locales:
+      ru_RU: "Russian Cyrillic (ты/вы, 6-digit index, ул./д./кв. abbreviations, case inflection)"
+  id:
+    name: Indonesian
+    locales:
+      id_ID: "Indonesian (Bpk./Ibu honorifics, Jl./RT/RW, 5-digit kode pos, chat slang gue/lo)"
+  ar:
+    name: Arabic
+    locales:
+      ar_MSA: "Modern Standard Arabic (formal/news register, RTL with LTR digits)"
+      ar_EG: "Egyptian Arabic (dominant dialect in media/chat, RTL)"
+      ar_SA: "Gulf Arabic (Saudi/Gulf colloquial, RTL, Fri-Sat weekend)"
+      ar_LEV: "Levantine Arabic (Syria/Lebanon/Jordan/Palestine colloquial, RTL)"
+  ko:
+    name: Korean
+    locales:
+      ko_KR: "Korean (Hangul, speech-level formality endings, both road-name and lot-number address systems)"
+  zh:
+    name: Chinese
+    locales:
+      zh_CN: "Simplified Chinese (mainland, largest-unit-first addresses, 6-digit codes)"
+      zh_HK: "Traditional Chinese + Cantonese usage (Hong Kong, EN mixing common)"
+      zh_TW: "Traditional Chinese (Taiwan, 3+2 digit postal codes)"
+  ja:
+    name: Japanese
+    locales:
+      ja_JP: "Japanese (keigo formality, largest-first addresses, block system 丁目-番-号 - most streets unnamed, 〒XXX-XXXX)"
+  nl:
+    name: Dutch
+    locales:
+      nl_NL: "Dutch (u/je, postcodes 1234 AB - digits+letters)"
+  sv:
+    name: Swedish
+    locales:
+      sv_SE: "Swedish (du-reform - informal default, XXX XX postal codes)"
+  tr:
+    name: Turkish
+    locales:
+      tr_TR: "Turkish (siz/sen, agglutinative inflection, 5-digit codes, dotted/dotless i)"
+  ro:
+    name: Romanian
+    locales:
+      ro_RO: "Romanian (dumneavoastră/tu, 6-digit codes, diacritics ș/ț often dropped in chat)"

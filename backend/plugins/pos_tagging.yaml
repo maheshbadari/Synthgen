@@ -1,0 +1,36 @@
+id: pos_tagging
+name: POS Tagging (silver-labeled)
+description: >
+  Raw text generated via the matrix, tagged by a real UD tagger (Stanza) -
+  not by the LLM, whose POS tags are unreliable for code-mixed text. Samples
+  carry silver_source so heuristic-fallback tags are never mistaken for
+  real supervision.
+output_type: pos
+output_schema:
+  labels: [NOUN, PROPN, VERB, AUX, ADJ, ADV, PRON, DET, ADP, NUM, CCONJ, SCONJ,
+           PART, INTJ, PUNCT, SYM, X]
+generation_shape: text_only        # generator emits {"text"} - tags come from silver labeling
+task_axes:
+  syntactic_focus:
+    label: Syntactic phenomena to stress
+    type: multi_select
+    values:
+      questions: "interrogatives, tag questions"
+      imperatives: "commands and requests"
+      negation: "negated clauses"
+      numbers_units: "numerals, currencies, measurements"
+      proper_noun_heavy: "many person/place/brand names"
+      code_mixed_switches: "intra-sentence language switches (hard for taggers - flagged for adjudication)"
+  sentence_length:
+    label: Sentence length
+    type: multi_select
+    values:
+      short: "under 8 tokens"
+      medium: "8-20 tokens"
+      long: "20+ tokens"
+validators: [pos_alignment]
+critic_focus: >
+  Review only the TEXT realism and cell conformance - tags are silver, not LLM
+  output. Flag samples where tokenization looks likely to have failed
+  (URLs, emoji clusters, code-mixing).
+samples_per_cell: 8

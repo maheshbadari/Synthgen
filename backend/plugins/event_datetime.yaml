@@ -1,0 +1,64 @@
+id: event_datetime
+name: Event & Date-Time Extraction (NER)
+description: Extraction of event mentions with date/time spans plus ISO-8601 normalization.
+output_type: ner
+output_schema:
+  labels:
+  - EVENT
+  - DATE
+  - TIME
+  - DATE_RANGE
+  - TIME_RANGE
+  - RECURRENCE
+  - RELATIVE_DATE
+  - DURATION
+  extra_fields:
+    normalized: ISO 8601 normalization for every DATE/TIME-family span, resolved against
+      reference_date
+task_axes:
+  datetime_formats:
+    label: Date/time formats to cover
+    type: multi_select
+    values:
+      numeric: numeric dates (05-03-2026, 5/3/26, 2026-03-05)
+      written: written dates (5th March, March fifth, Mar 5)
+      relative: relative expressions (tomorrow, next Friday, in 2 weeks, day after)
+      time_12h: 12-hour times (3.45 pm, 7:30 AM, quarter past nine)
+      time_24h: 24-hour times (15:45, 0930 hrs)
+      ranges: ranges (10am-1pm, 3rd to 7th June, over the weekend)
+      recurring: recurring (every Monday, alternate Saturdays, monthly on the 5th)
+      festival_anchored: anchored on the locale's festivals/holidays (Diwali, Chuseok,
+        Eid, Tet, Thanksgiving as appropriate)
+  event_kinds:
+    label: Event kinds
+    type: multi_select
+    values:
+      meeting: meetings/calls
+      delivery: deliveries/appointments
+      social: social events (weddings, parties, functions)
+      travel: travel (flights, trains, check-ins)
+      payment: payment due dates / reminders
+  reference_anchoring:
+    label: Reference anchoring
+    type: single_select
+    values:
+      absolute: expressions resolvable without context
+      relative_to_ref: expressions requiring the given reference date to resolve
+      mixed: a mix of both
+  reference_date:
+    label: Reference date for normalization
+    type: text
+    hint: e.g. 2026-07-03 (used to resolve 'tomorrow', 'next Friday')
+validators:
+- span_offsets
+- labels_in_schema
+- iso8601_normalized
+critic_focus: '(a) every date/time expression is captured (missed spans are the top
+  failure), (b) normalization is correct against reference_date, (c) requested formats
+  actually appear, (d) ambiguity cases (e.g. ''May'', ''5/3'') are labeled correctly.
+
+  '
+samples_per_cell: 6
+entity_provider:
+  kind: datetime_grammar
+  per_cell: 4
